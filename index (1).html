@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boluwatife Fadare — Book Formatting &amp; Editorial Design</title>
+<meta name="description" content="Boluwatife Fadare helps authors, self-publishers, and entrepreneurs turn manuscripts into professionally formatted, designed books — interior layout, cover design, and Adobe InDesign work.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --ink: #15191B;
+    --ink-2: #1C2225;
+    --surface: #20262A;
+    --paper: #F4EFE6;
+    --muted: #9C9A8E;
+    --red: #C2483C;
+    --gold: #CDAC6E;
+    --line: rgba(244,239,230,0.10);
+    --maxw: 1120px;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background:var(--ink);
+    color:var(--paper);
+    font-family:'Inter', sans-serif;
+    font-size:16px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  img{ max-width:100%; display:block; }
+
+  a{ color:inherit; text-decoration:none; }
+
+  .label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--gold);
+  }
+
+  .wrap{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  /* ---------- Header ---------- */
+  header.site{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:rgba(21,25,27,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+
+  .nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:18px 32px;
+    max-width:var(--maxw);
+    margin:0 auto;
+  }
+
+  .nav .logo{
+    font-family:'Lora', serif;
+    font-weight:600;
+    font-size:1.15rem;
+    letter-spacing:0.01em;
+  }
+  .nav .logo span{ color:var(--gold); font-style:italic; }
+
+  .nav-links{
+    display:flex;
+    align-items:center;
+    gap:36px;
+    font-size:0.95rem;
+  }
+
+  .nav-links a:not(.btn){
+    color:var(--muted);
+    transition:color 0.2s ease;
+    position:relative;
+  }
+  .nav-links a:not(.btn):hover{ color:var(--paper); }
+
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:10px 20px;
+    border:1px solid var(--gold);
+    border-radius:2px;
+    color:var(--gold);
+    font-size:0.85rem;
+    font-family:'IBM Plex Mono', monospace;
+    letter-spacing:0.05em;
+    transition:background 0.2s ease, color 0.2s ease;
+    white-space:nowrap;
+  }
+  .btn:hover{ background:var(--gold); color:var(--ink); }
+  .btn.solid{
+    background:var(--gold);
+    color:var(--ink);
+    border-color:var(--gold);
+  }
+  .btn.solid:hover{ background:transparent; color:var(--gold); }
+
+  /* mobile nav toggle */
+  .nav-toggle{ display:none; }
+  .nav-toggle-label{
+    display:none;
+    cursor:pointer;
+    flex-direction:column;
+    gap:5px;
+    padding:6px;
+  }
+  .nav-toggle-label span{
+    display:block;
+    width:24px;
+    height:2px;
+    background:var(--paper);
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    padding:120px 0 90px;
+    overflow:hidden;
+  }
+
+  .hero::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image:
+      repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px calc((100% - 64px)/12));
+    background-position: 32px 0;
+    background-size: calc(100% - 64px) 100%;
+    opacity:0.5;
+    pointer-events:none;
+  }
+
+  .hero-inner{ position:relative; max-width:760px; }
+
+  .hero .eyebrow{
+    margin-bottom:22px;
+  }
+
+  .markup-headline{
+    font-family:'Lora', serif;
+    font-weight:600;
+    font-size:clamp(2.2rem, 5.5vw, 3.6rem);
+    line-height:1.25;
+    letter-spacing:-0.01em;
+  }
+
+  .markup-headline .del{
+    display:block;
+    color:var(--muted);
+    text-decoration:line-through;
+    text-decoration-color:var(--red);
+    text-decoration-thickness:2px;
+    font-weight:500;
+    margin-bottom:6px;
+  }
+
+  .markup-headline .ins{
+    display:block;
+    color:var(--paper);
+    text-decoration:underline;
+    text-decoration-color:var(--gold);
+    text-decoration-thickness:2px;
+    text-underline-offset:6px;
+    font-style:italic;
+  }
+
+  .hero p.lead{
+    margin-top:28px;
+    max-width:560px;
+    color:var(--muted);
+    font-size:1.05rem;
+  }
+
+  .hero-ctas{
+    margin-top:38px;
+    display:flex;
+    gap:16px;
+    flex-wrap:wrap;
+  }
+
+  .hero-tags{
+    margin-top:64px;
+    display:flex;
+    gap:28px;
+    flex-wrap:wrap;
+    border-top:1px solid var(--line);
+    padding-top:24px;
+  }
+  .hero-tags .tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.78rem;
+    letter-spacing:0.06em;
+    color:var(--muted);
+  }
+  .hero-tags .tag b{ color:var(--paper); font-weight:500; }
+
+  /* ---------- Section headings ---------- */
+  section{ padding:90px 0; }
+  section.alt{ background:var(--ink-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:24px;
+    margin-bottom:48px;
+    flex-wrap:wrap;
+  }
+
+  .section-head h2{
+    font-family:'Lora', serif;
+    font-weight:600;
+    font-size:clamp(1.7rem, 3.5vw, 2.4rem);
+  }
+
+  /* ---------- Services ---------- */
+  .services-grid{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+
+  .service-card{
+    background:var(--ink);
+    padding:36px;
+  }
+
+  .service-card .label{ display:block; margin-bottom:18px; }
+
+  .service-card h3{
+    font-family:'Lora', serif;
+    font-size:1.25rem;
+    font-weight:600;
+    margin-bottom:10px;
+  }
+
+  .service-card p{
+    color:var(--muted);
+    font-size:0.95rem;
+  }
+
+  /* ---------- About ---------- */
+  .about-grid{
+    display:grid;
+    grid-template-columns:280px 1fr;
+    gap:64px;
+    align-items:start;
+  }
+
+  .about-mark{
+    width:100%;
+    aspect-ratio:3/4;
+    background:var(--surface);
+    border:1px solid var(--line);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+  }
+
+  .about-mark span{
+    font-family:'Lora', serif;
+    font-style:italic;
+    font-weight:600;
+    font-size:4rem;
+    color:var(--gold);
+  }
+
+  .about-mark::after{
+    content:"MANUSCRIPT → BOOK";
+    position:absolute;
+    bottom:18px;
+    left:0; right:0;
+    text-align:center;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.65rem;
+    letter-spacing:0.2em;
+    color:var(--muted);
+  }
+
+  .about-copy p{
+    margin-bottom:20px;
+    color:var(--paper);
+    max-width:620px;
+  }
+
+  .about-copy p.muted{ color:var(--muted); }
+
+  .margin-note{
+    margin-top:36px;
+    max-width:460px;
+    padding:20px 22px;
+    border:1px dashed var(--red);
+    border-radius:2px;
+    background:rgba(194,72,60,0.06);
+    transform:rotate(-0.6deg);
+  }
+
+  .margin-note .label{ color:var(--red); display:block; margin-bottom:8px; }
+
+  .margin-note p{ font-size:0.92rem; color:var(--paper); }
+
+  /* ---------- Contact ---------- */
+  .contact-grid{
+    display:grid;
+    grid-template-columns:1.2fr 1fr;
+    gap:64px;
+    align-items:center;
+  }
+
+  .contact-grid h2{
+    font-family:'Lora', serif;
+    font-weight:600;
+    font-size:clamp(1.8rem, 4vw, 2.6rem);
+    margin-bottom:20px;
+    line-height:1.3;
+  }
+
+  .contact-grid p{ color:var(--muted); max-width:480px; margin-bottom:30px; }
+
+  .contact-card{
+    border:1px solid var(--line);
+    background:var(--surface);
+    padding:36px;
+  }
+
+  .contact-card .label{ display:block; margin-bottom:14px; }
+
+  .contact-card h3{
+    font-family:'Lora', serif;
+    font-size:1.3rem;
+    margin-bottom:8px;
+  }
+
+  .contact-card p{ color:var(--muted); font-size:0.92rem; margin-bottom:24px; }
+
+  .contact-card .btn.solid{ width:100%; justify-content:center; }
+
+  .services-list{
+    margin-top:22px;
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+  }
+  .services-list span{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.05em;
+    color:var(--muted);
+    border:1px solid var(--line);
+    padding:6px 12px;
+    border-radius:2px;
+  }
+
+  /* ---------- Footer ---------- */
+  footer{
+    border-top:1px solid var(--line);
+    padding:36px 0;
+  }
+  .footer-inner{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:16px;
+    font-size:0.85rem;
+    color:var(--muted);
+  }
+  .footer-inner a{ color:var(--gold); }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 860px){
+    .about-grid{ grid-template-columns:1fr; gap:36px; }
+    .about-mark{ max-width:220px; aspect-ratio:3/4; }
+    .contact-grid{ grid-template-columns:1fr; gap:40px; }
+    .services-grid{ grid-template-columns:1fr; }
+  }
+
+  @media (max-width: 720px){
+    .wrap, .nav{ padding-left:20px; padding-right:20px; }
+    .hero{ padding:90px 0 60px; }
+    section{ padding:64px 0; }
+
+    .nav-links{
+      position:absolute;
+      top:100%;
+      left:0; right:0;
+      background:var(--ink-2);
+      border-bottom:1px solid var(--line);
+      flex-direction:column;
+      align-items:flex-start;
+      gap:0;
+      max-height:0;
+      overflow:hidden;
+      transition:max-height 0.25s ease;
+    }
+    .nav-links a{ width:100%; padding:16px 20px; border-bottom:1px solid var(--line); }
+    .nav-links a.btn{ margin:16px 20px; border-bottom:none; width:auto; }
+
+    .nav-toggle:checked ~ .nav-links{ max-height:320px; }
+
+    .nav-toggle-label{ display:flex; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <nav class="nav">
+    <a href="#home" class="logo">Boluwatife <span>Fadare</span></a>
+
+    <input type="checkbox" id="nav-toggle" class="nav-toggle">
+    <label for="nav-toggle" class="nav-toggle-label" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </label>
+
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="https://www.upwork.com/freelancers/~0139e037db53dcb9ce" class="btn" target="_blank" rel="noopener">Hire me on Upwork</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+  <!-- Home -->
+  <section id="home" class="hero">
+    <div class="wrap hero-inner">
+      <p class="eyebrow label">Book Formatting · Cover Design · Editorial Layout</p>
+
+      <h1 class="markup-headline">
+        <span class="del">A manuscript sitting in a Word document.</span>
+        <span class="ins">A book ready for KDP, print, and readers.</span>
+      </h1>
+
+      <p class="lead">
+        I'm Boluwatife Fadare — a book formatter and editorial designer who helps authors,
+        self-publishers, and entrepreneurs turn finished manuscripts into professionally
+        designed books, inside and out.
+      </p>
+
+      <div class="hero-ctas">
+        <a href="https://www.upwork.com/freelancers/~0139e037db53dcb9ce" class="btn solid" target="_blank" rel="noopener">View my Upwork profile</a>
+        <a href="#about" class="btn">More about my work</a>
+      </div>
+
+      <div class="hero-tags">
+        <span class="tag">Format — <b>Print &amp; eBook (KDP-ready)</b></span>
+        <span class="tag">Design — <b>Covers &amp; Interiors</b></span>
+        <span class="tag">Tool — <b>Adobe InDesign</b></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>What I help with</h2>
+        <p class="label">Services</p>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card">
+          <span class="label">[ formatting ]</span>
+          <h3>Book Formatting</h3>
+          <p>Clean, consistent interior layouts for print and eBook — built to KDP specs, with proper front matter, chapter styling, and typography that reads well on the page and on screen.</p>
+        </div>
+
+        <div class="service-card">
+          <span class="label">[ cover ]</span>
+          <h3>Book Cover Design</h3>
+          <p>Covers designed to fit your genre and stand out on a shelf or thumbnail, sized correctly for KDP, IngramSpark, and other print and digital platforms.</p>
+        </div>
+
+        <div class="service-card">
+          <span class="label">[ layout ]</span>
+          <h3>Editorial Design</h3>
+          <p>Typography, spacing, and page layout systems for manuscripts, memoirs, and business books — matched to a reference design when you already have one in mind.</p>
+        </div>
+
+        <div class="service-card">
+          <span class="label">[ software ]</span>
+          <h3>Adobe InDesign Expert</h3>
+          <p>Custom InDesign templates and complex layouts — decorative elements, drop caps, running heads, and anything else your book design calls for, built from scratch or to spec.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>About</h2>
+        <p class="label">Who I work with</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-mark"><span>BF</span></div>
+
+        <div class="about-copy">
+          <p>
+            Most manuscripts arrive in a Word document — single-spaced, inconsistent fonts,
+            no real structure. My job is to take that file and turn it into something that
+            looks and feels like an actual book: consistent typography, proper front and
+            back matter, clean chapter openers, and a layout that holds up in print as well
+            as it does on a screen.
+          </p>
+
+          <p>
+            I work mainly in Adobe InDesign, building a layout from scratch or matching an
+            existing reference design exactly — spacing, margins, and any decorative or
+            typographic elements you've already settled on. Whether it's a novel, a memoir,
+            or a business book aimed at growing your brand, the goal stays the same: a
+            finished file you can hand to KDP, IngramSpark, or your printer with confidence.
+          </p>
+
+          <p class="muted">
+            I work with authors, self-publishers, and entrepreneurs who want their book to
+            look as considered as the work that went into writing it.
+          </p>
+
+          <div class="margin-note">
+            <span class="label">Editor's note</span>
+            <p>
+              I always start by reviewing your reference files, brand guidelines, or sample
+              pages, so the first draft already matches what you have in mind — not a few
+              rounds of guesswork later.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="alt">
+    <div class="wrap contact-grid">
+      <div>
+        <h2>Got a manuscript that needs to become a book?</h2>
+        <p>
+          Send me a message with a bit about your project — word count, genre, whether you
+          have a reference cover or layout in mind — and I'll get back to you with next
+          steps and a clear plan for getting it print and eBook ready.
+        </p>
+
+        <div class="services-list">
+          <span>Book Formatting</span>
+          <span>Book Cover Design</span>
+          <span>Editorial Design</span>
+          <span>Adobe InDesign</span>
+        </div>
+      </div>
+
+      <div class="contact-card">
+        <span class="label">Get in touch</span>
+        <h3>On Upwork</h3>
+        <p>
+          The fastest way to reach me is through Upwork — message me there with your project
+          details and I'll reply with availability and a quote.
+        </p>
+        <a href="https://www.upwork.com/freelancers/~0139e037db53dcb9ce" class="btn solid" target="_blank" rel="noopener">Message me on Upwork</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>© 2026 Boluwatife Fadare — Book formatting, cover design &amp; editorial layout.</span>
+    <a href="https://www.upwork.com/freelancers/~0139e037db53dcb9ce" target="_blank" rel="noopener">View profile on Upwork →</a>
+  </div>
+</footer>
+
+</body>
+</html>
